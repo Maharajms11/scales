@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Guitar Scale Degree Trainer</title>
+  <meta
+    name="description"
+    content="Train scale-degree patterns with timed highlighting and audio playback."
+  />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="bg-layer" aria-hidden="true"></div>
+  <header class="hero">
+    <div>
+      <p class="eyebrow">Degree-First Practice</p>
+      <h1>Guitar Scale Degree Trainer</h1>
+      <p>
+        Internalize formulas like <strong>1 2 b3 4 5 6 b7</strong> with tempo-ladder practice and
+        metronomic playback.
+      </p>
+    </div>
+    <div class="status-cluster">
+      <div class="status-pill">
+        <span>State</span>
+        <strong id="statusText">Stopped</strong>
+      </div>
+      <div class="status-pill">
+        <span id="currentTempo">Current tempo: -</span>
+      </div>
+      <div id="metronomePulse" class="metronome-pulse" title="Beat pulse"></div>
+    </div>
+  </header>
+
+  <main class="layout">
+    <div class="tab-row">
+      <button id="trainerTabButton" class="tab active" type="button">Trainer</button>
+      <button id="relationshipsTabButton" class="tab" type="button">Relationships</button>
+    </div>
+
+    <section id="trainerPanel">
+      <section class="card controls-card">
+        <h2>Practice Setup</h2>
+        <div class="control-grid">
+          <label>
+            Scale
+            <select id="scaleSelect"></select>
+          </label>
+          <label>
+            Direction
+            <select id="directionSelect">
+              <option value="ascending">Ascending</option>
+              <option value="descending">Descending</option>
+              <option value="up-down">Up-Down</option>
+            </select>
+          </label>
+          <label>
+            Tonic Reference
+            <select id="tonicSelect"></select>
+          </label>
+          <label>
+            Waveform
+            <select id="waveformSelect">
+              <option value="sine">Sine</option>
+              <option value="triangle">Triangle</option>
+              <option value="square">Square</option>
+              <option value="sawtooth">Sawtooth</option>
+            </select>
+          </label>
+          <label>
+            Start BPM
+            <input id="startBpm" type="number" min="20" max="280" step="1" value="40" />
+          </label>
+          <label>
+            End BPM
+            <input id="endBpm" type="number" min="20" max="280" step="1" value="120" />
+          </label>
+          <label>
+            Step BPM
+            <input id="stepBpm" type="number" min="1" max="80" step="1" value="20" />
+          </label>
+          <label>
+            Repetitions / Tempo
+            <input id="repetitions" type="number" min="1" max="16" step="1" value="1" />
+          </label>
+          <label>
+            Tempo Transition
+            <select id="pauseMode">
+              <option value="one-bar">1 bar pause</option>
+              <option value="immediate">Immediate</option>
+            </select>
+          </label>
+          <label class="toggle-row">
+            Nerd Mode
+            <input id="nerdMode" type="checkbox" />
+          </label>
+        </div>
+        <div class="action-row">
+          <button id="startButton" class="btn btn-primary" type="button">Start</button>
+          <button id="pauseResumeButton" class="btn btn-secondary" type="button" disabled>Pause</button>
+          <button id="stopButton" class="btn btn-danger" type="button" disabled>Stop</button>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>Degree Sequence</h2>
+        <p class="muted">Click any degree while stopped to audition it against the selected tonic.</p>
+        <div id="degreeDisplay" class="degree-display"></div>
+      </section>
+
+      <section class="card">
+        <h2>Tempo Ladder</h2>
+        <div id="tempoLadder" class="tempo-ladder"></div>
+      </section>
+
+      <section class="card">
+        <h2>Progress</h2>
+        <p id="progressLabel" class="mono">Scale progress: waiting to start</p>
+        <div class="progress-track">
+          <div id="overallProgressBar" class="progress-fill"></div>
+        </div>
+        <p id="tempoProgressLabel" class="mono">Tempo stage: waiting to start</p>
+        <div class="progress-track stage">
+          <div id="stageProgressBar" class="progress-fill stage"></div>
+        </div>
+      </section>
+    </section>
+
+    <section id="relationshipsPanelContainer" hidden>
+      <section class="card">
+        <h2>Scale Relationships</h2>
+        <div id="relationshipsPanel" class="relationships-grid"></div>
+      </section>
+    </section>
+  </main>
+
+  <script type="module" src="./src/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,9 @@
+services:
+  - type: web
+    name: scales-degree-trainer
+    env: static
+    staticPublishPath: .
+    routes:
+      - type: rewrite
+        source: /*
+        destination: /index.html
